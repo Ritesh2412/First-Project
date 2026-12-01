@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: First-Project
+
+  #api key for google gemini ai
+  ai:
+    google:
+      genai:
+        api-key: ${GEMINI_API_KEY}
+        chat:
+          options:
+            model: gemini-3.8-flash
+            temperature: 0.7
+server:
+  port: 8081
+
+
+
+
