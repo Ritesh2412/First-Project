@@ -1,10 +1,9 @@
 package com.spring.ai.firstProject.controllers;
 
 
+import com.spring.ai.firstProject.service.ChatService;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.google.genai.GoogleGenAiChatModel;
-import org.springframework.ai.ollama.OllamaChatModel;
-import org.springframework.ai.openai.OpenAiChatModel;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -16,15 +15,26 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping
 public class ChatController {
 
-    private ChatClient genAiChatClient;
-    private ChatClient openAiChatClient;
-    private ChatClient ollamaChatClient;
 
-    public ChatController(@Qualifier("genAiChatClient") ChatClient genAiChatClient,@Qualifier("openAiChatClient") ChatClient openAiChatClient,@Qualifier("ollamaChatClient") ChatClient ollamaChatClient) {
-        this.genAiChatClient = genAiChatClient;
-        this.openAiChatClient = openAiChatClient;
-        this.ollamaChatClient = ollamaChatClient;
+//    private ChatClient chatClient;
+    private ChatService chatService;
+
+    public ChatController(ChatService chatService) {
+        this.chatService = chatService;
     }
+//
+//    public ChatController(ChatClient.Builder chatClientBuilder) {
+//        this.chatClient = chatClientBuilder.build();
+//    }
+//    private ChatClient genAiChatClient;
+//    private ChatClient openAiChatClient;
+//    private ChatClient ollamaChatClient;
+
+//    public ChatController(@Qualifier("genAiChatClient") ChatClient genAiChatClient,@Qualifier("openAiChatClient") ChatClient openAiChatClient,@Qualifier("ollamaChatClient") ChatClient ollamaChatClient) {
+//        this.genAiChatClient = genAiChatClient;
+//        this.openAiChatClient = openAiChatClient;
+//        this.ollamaChatClient = ollamaChatClient;
+//    }
 
     //    public ChatController(GoogleGenAiChatModel genAiChatClient, OpenAiChatModel openAiChatClient, OllamaChatModel ollamaChatClient){
 //
@@ -35,10 +45,6 @@ public class ChatController {
 
     @GetMapping("/chat")
     public ResponseEntity<String> chat(@RequestParam(value = "q", required = true) String q){
-        var resultResponse = this.genAiChatClient
-                .prompt(q)
-                .call()
-                .content();
-        return ResponseEntity.ok(resultResponse);
+        return ResponseEntity.ok(chatService.chat(q));
     }
 }
