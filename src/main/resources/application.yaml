@@ -3,7 +3,17 @@ spring:
     name: First-Project
 
   #api key for google gemini ai
+  datasource:
+    url: jdbc:mariadb://localhost:3308/springai
+    username: root
+    password: root1234
   ai:
+    vectorstore:
+      mariadb:
+        initialize-schema: true
+        distance-type: COSINE
+        dimensions: 1536
+
     google:
       genai:
         api-key: ${GEMINI_API_KEY}

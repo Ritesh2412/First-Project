@@ -6,10 +6,7 @@ import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.google.genai.GoogleGenAiChatModel;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping
@@ -21,6 +18,11 @@ public class ChatController {
 
     public ChatController(ChatService chatService) {
         this.chatService = chatService;
+    }
+
+    @PostMapping("/chat")
+    public ResponseEntity<String> getResponse(@RequestParam("q") String userQuery){
+        return ResponseEntity.ok(chatService.getResponse(userQuery));
     }
 //
 //    public ChatController(ChatClient.Builder chatClientBuilder) {
@@ -43,8 +45,8 @@ public class ChatController {
 //        this.ollamaChatClient= ChatClient.builder(ollamaChatClient).build();
 //    }
 
-    @GetMapping("/chat")
-    public ResponseEntity<String> chat(@RequestParam(value = "q", required = true) String q){
-        return ResponseEntity.ok(chatService.chat(q));
-    }
+//    @GetMapping("/chat")
+//    public ResponseEntity<String> chat(@RequestParam(value = "q", required = true) String q){
+//        return ResponseEntity.ok(chatService.chat(q));
+//    }
 }
