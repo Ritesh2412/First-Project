@@ -1,0 +1,50 @@
+[
+  {
+    "id": "kb-101",
+    "product": "CloudSync Pro",
+    "category": "Authentication",
+    "title": "Resolving OAuth2 Token Expiration Errors",
+    "content": "If API requests return HTTP 401 with error code 'token_expired', ensure your refresh token flow is enabled in application.yml. Access tokens expire after 3600 seconds by default.",
+    "metadata": {
+      "version": "2.4",
+      "severity": "high",
+      "tags": ["oauth2", "security", "api", "401"]
+    }
+  },
+  {
+    "id": "kb-102",
+    "product": "CloudSync Pro",
+    "category": "Billing",
+    "title": "Upgrading from Starter to Enterprise Tier",
+    "content": "Workspace administrators can upgrade plans under Settings > Billing. Pro-rated charges apply immediately, and vector storage limits increase from 10 GB to 500 GB.",
+    "metadata": {
+      "version": "2.4",
+      "severity": "low",
+      "tags": ["billing", "subscription", "storage"]
+    }
+  },
+  {
+    "id": "kb-103",
+    "product": "DataPulse Analytics",
+    "category": "Performance",
+    "title": "Optimizing Slow Vector Similarity Queries",
+    "content": "When cosine similarity queries exceed 500ms, verify that an HNSW index is active on the embedding column and reduce topK from 20 to 5 in your SearchRequest.",
+    "metadata": {
+      "version": "3.1",
+      "severity": "medium",
+      "tags": ["pgvector", "performance", "hnsw", "rag"]
+    }
+  },
+  {
+    "id": "kb-104",
+    "product": "DataPulse Analytics",
+    "category": "Integration",
+    "title": "Configuring Webhook Retries",
+    "content": "Failed webhook deliveries retry automatically using exponential backoff up to 5 times. Endpoints must return a 2xx status code within 10 seconds to avoid timeout flags.",
+    "metadata": {
+      "version": "3.0",
+      "severity": "medium",
+      "tags": ["webhooks", "integration", "retry"]
+    }
+  }
+]
